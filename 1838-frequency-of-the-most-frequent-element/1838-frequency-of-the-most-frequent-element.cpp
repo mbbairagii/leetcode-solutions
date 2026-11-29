@@ -17,7 +17,7 @@ public:
                 left++;
             }
 
-            ans=max(ans, right-left+1);
+            ans=max(ans, right-left+1); //Our window contains elements that we can make equal using at most k operations.
         }
 
         return ans;
