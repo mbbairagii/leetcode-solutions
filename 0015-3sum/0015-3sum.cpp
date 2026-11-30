@@ -7,7 +7,7 @@ public:
         sort(nums.begin(),nums.end());
         int n=nums.size();
         vector<vector<int>> ans;
-        for(int i=0;i<n-2;i++){
+        for(int i=0;i<n-2;i++){       //we need to stop at n-3 bcz we need 2 positions after i
             if(i>0 && nums[i]==nums[i-1]){
                 continue;
             }
