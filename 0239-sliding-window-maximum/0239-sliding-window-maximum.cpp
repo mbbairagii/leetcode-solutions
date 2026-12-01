@@ -2,8 +2,8 @@ class Solution {
 public:
     vector<int> maxSlidingWindow(vector<int>& nums, int k) {
         //important bcz introduces the monotonic deque
-        //deque=double ended queue
-        //insert from front/back and same with remove
+        //deque=double ended queue 
+        //insert from front/back and same with remove, stores indices of array elements
         //monotonic deque=maintains elements in a particular order.
         //for this problem, we use decreasing deque
         //three rules: -remove expired indices, -remove smaller ele from back, -insert the current index
