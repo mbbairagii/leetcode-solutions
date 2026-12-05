@@ -2,10 +2,15 @@ class Solution {
 public:
     int minSubArrayLen(int target, vector<int>& nums) {
         //sliding window
+        //left at 0, right at 0
+        //initalize sum=0 and final answer=int_max
+        //if sum when an element is added comes out to be >= target
+        //then, update min ans
+        //and remove the left element, and update left i.e. left++
+
         int left=0;
         int sum=0;
         int ans=INT_MAX;
-
         for(int right=0;right<nums.size();right++){
             sum=sum+nums[right];
             while(sum>=target){
@@ -15,6 +20,6 @@ public:
             }
         }
 
-        return ans==INT_MAX ? 0:ans;        
+        return ans==INT_MAX ? 0:ans;       
     }
 };
