@@ -8,7 +8,7 @@ public:
         int n=nums.size();
         vector<vector<int>> ans;
         for(int i=0;i<n-2;i++){       //we need to stop at n-3 bcz we need 2 positions after i
-            if(i>0 && nums[i]==nums[i-1]){
+            if(i>0 && nums[i]==nums[i-1]){ //It prevents us from fixing the same starting number more than once.
                 continue;
             }
             int left=i+1;
