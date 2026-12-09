@@ -11,7 +11,7 @@ public:
         string curr="";        //current collection of letters.
         for(char c: s){
             if(isdigit(c)){
-                num=num*10+(c-'0');
+                num=num*10+(c-'0');   //converts characters into a proper number, even when the number has multiple digit
             }
             else if(c=='['){
                 numSt.push(num);
