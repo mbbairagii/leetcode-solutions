@@ -20,6 +20,7 @@ public:
         }
 
         int i = 0;
+        //remove leading zeroes, ex: 00025
         while (i < st.size() && st[i] == '0') {
             i++;
         }
