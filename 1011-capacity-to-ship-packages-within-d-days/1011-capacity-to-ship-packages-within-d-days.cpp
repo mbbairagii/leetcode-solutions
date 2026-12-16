@@ -4,7 +4,7 @@ public:
         //bs on answers
         int low=*max_element(weights.begin(), weights.end()); //Because the ship must be capable of carrying the heaviest package individually.
 
-        int high=accumulate(weights.begin(), weights.end(),0); //accumulate() calculates the sum of all elements.
+        int high=accumulate(weights.begin(), weights.end(),0); //accumulate() calculates the sum of all elements, 0 is the initial value of the sum
 
         int ans=high;
 
