@@ -1,37 +1,37 @@
 class Solution {
 public:
     int shipWithinDays(vector<int>& weights, int days) {
-        int low=*max_element(weights.begin(), weights.end());
-        int high=0;
-        for(int w: weights){
-            high += w;
-        }
-        int ans=high;
-        while(low<=high){
-            int mid=low+(high-low)/2;
-            if(canShip(weights,mid,days)){
-                ans=mid;
-                high=mid-1;
-            }
-            else{
-                low=mid+1;
-            }
-        }
-        return ans;
-    }
+        //bs on answers
+        int low=*max_element(weights.begin(), weights.end()); //Because the ship must be capable of carrying the heaviest package individually.
 
-    bool canShip(vector<int>& weights, int capacity, int days){
-        int daysNeeded=1;
-        int currLoad=0;
-        for(int i=0;i<weights.size();i++){
-            if(currLoad+weights[i]<=capacity){
-                currLoad += weights[i];
+        int high=accumulate(weights.begin(), weights.end(),0); //accumulate() calculates the sum of all elements.
+
+        int ans=high;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
+            int daysNeeded = 1;
+            int load = 0;
+
+            for (int w : weights) {
+                if (load + w > mid) {
+                    daysNeeded++;
+                    load = 0;
+                }
+
+                load += w;
             }
-            else{
-                daysNeeded++;
-                currLoad=weights[i];
+
+            if (daysNeeded <= days) {
+                ans = mid;
+                high = mid - 1;
+            }
+            else {
+                low = mid + 1;
             }
         }
-        return daysNeeded<=days;
+
+        return ans;
     }
 };
