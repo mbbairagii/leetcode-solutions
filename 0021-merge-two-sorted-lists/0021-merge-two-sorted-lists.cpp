@@ -11,6 +11,7 @@
 class Solution {
 public:
     ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
+        //ll pattern: dummy nodes+2 pointers
         ListNode* dummy = new ListNode();
         ListNode* temp = dummy;
         while (list1 != nullptr && list2 != nullptr) {
