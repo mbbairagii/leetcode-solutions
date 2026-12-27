@@ -11,6 +11,7 @@
 class Solution {
 public:
     ListNode* removeNthFromEnd(ListNode* head, int n) {
+        //ll pattern: fixed gap 2 pointers + dummy node
         ListNode* dummy=new ListNode();
         dummy->next=head;
         ListNode* slow=dummy;
