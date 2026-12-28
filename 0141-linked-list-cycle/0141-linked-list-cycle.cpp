@@ -9,6 +9,8 @@
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
+        //floyds slow and fast pointer pattern
+        //if cycle exitst, slow and fast will eventually meet
         if(head==nullptr || head->next==nullptr){
             return false;
         }
