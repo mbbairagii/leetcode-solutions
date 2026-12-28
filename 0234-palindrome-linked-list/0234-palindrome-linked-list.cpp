@@ -11,31 +11,39 @@
 class Solution {
 public:
     bool isPalindrome(ListNode* head) {
-        ListNode* slow = head;
-        ListNode* fast = head;
-        while (fast != nullptr && fast->next != nullptr) {
-            slow = slow->next;
-            fast = fast->next->next;
+        //slow fast pointers + in-place reversal
+        //this si to be solved using 3 phases:
+        //phase 1: find the middle using slow and fast pointers
+        //phase 2: reverse the second half
+        //phase 3: compare both halves
+
+        //phase 1
+        ListNode* slow=head;
+        ListNode* fast=head;
+        while(fast!=nullptr && fast->next!=nullptr){
+            slow=slow->next;
+            fast=fast->next->next;
         }
 
-        ListNode* prev = nullptr;
-        ListNode* curr = slow;
-        while (curr != nullptr) {
-            ListNode* nextTemp = curr->next;
-            curr->next = prev;
-            prev = curr;
-            curr = nextTemp;
+        //phase 2
+        ListNode* prev=nullptr;
+        ListNode* curr=slow;
+        while(curr){
+            ListNode* next=curr->next;
+            curr->next=prev;
+            prev=curr;
+            curr=next;
         }
 
-        ListNode* p1 = head;
-        ListNode* p2 = prev;
-        while (p2 != nullptr) {
-            if (p1->val != p2->val) {
+        //phase 3
+        ListNode* firstHalf=head;
+        ListNode* secHalf=prev;
+        while(secHalf){
+            if(firstHalf->val != secHalf->val){
                 return false;
             }
-
-            p1 = p1->next;
-            p2 = p2->next;
+            firstHalf=firstHalf->next;
+            secHalf=secHalf->next;
         }
 
         return true;
