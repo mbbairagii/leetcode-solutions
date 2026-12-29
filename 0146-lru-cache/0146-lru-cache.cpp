@@ -28,7 +28,7 @@ public:
         }
     };
 
-    // Dummy nodes
+    // Dummy nodes : We create two permanent dummy nodes.They aren't actual cache entries. Their purpose is to simplify insertion and deletion by ensuring every actual node has two neighbours.
     Node* head = new Node(-1, -1);
     Node* tail = new Node(-1, -1);
 
