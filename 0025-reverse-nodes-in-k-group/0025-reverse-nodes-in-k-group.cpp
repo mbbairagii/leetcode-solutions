@@ -11,32 +11,47 @@
 class Solution {
 public:
     ListNode* reverseKGroup(ListNode* head, int k) {
+        //Group reversal in linked list pattern
+        //For every group:
+        // 1. Check whether at least k nodes exist.
+        // 2. Reverse exactly k nodes using LC 206 logic.
+        // 3. Reconnect both ends using LC 92 logic.
+        // 4. Move before to the end of the reversed group and repeat.
+
         ListNode* dummy=new ListNode();
         dummy->next=head;
-        ListNode* temp=dummy;
+        ListNode* before=dummy;
         while(true){
-            ListNode* end=temp;
-            for(int i=0;i<k;i++){
-                end=end->next;
-                if(end==nullptr){
-                    return dummy->next;
-                }
+            ListNode* kth=before;
+            for(int i=0;i<k && kth!=nullptr; i++){
+                kth=kth->next;
             }
 
-            ListNode* after=end->next;
-
-            ListNode* curr=temp->next;
-            ListNode* last=after;
-            while(curr!=after){
-                ListNode* next=curr->next;
-                curr->next=last;
-                last=curr;
-                curr=next;
+            if(kth==nullptr){
+                break;
             }
 
-            ListNode* first=temp->next;
-            temp->next=end;
-            temp=first;
+            // Initialize reversal pointers
+            ListNode* curr = before->next;
+            ListNode* prev = nullptr;
+            ListNode* tail = curr;
+
+            // Reverse exactly k nodes
+            for (int i = 0; i < k; i++) {
+                ListNode* next = curr->next;
+                curr->next = prev;
+                prev = curr;
+                curr = next;
+            }
+
+            // Reconnect both ends
+            before->next = prev;
+            tail->next = curr;
+
+            // Prepare for the next group
+            before = tail;
         }
+
+        return dummy->next;
     }
 };
