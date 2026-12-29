@@ -34,24 +34,29 @@ public:
         // Deep copy means creating completely new nodes in
         //     memory while maintaining the same relationships between
         //         them.No copied node should point to an original node.
-        
 
-        //approach 1:hshnmap: Create a copy of every node and store the original node → copied node relationship in a hashmap.Traverse again and connect the copied nodes' next and random pointers using the hashmap.
-
-        //make independent copies
+        // approach 1:hshnmap: Create a copy of every node and store the
+        // original node → copied node relationship in a hashmap.Traverse again
+        // and connect the copied nodes' next and random pointers using the
+        // hashmap.
+        //- Time: O(n) average — two traversals, O(n + n).
+        // -Auxiliary space : O(n) — hashmap stores n original - to -
+        //     copy mappings.
+            
+        // make independent copies
         unordered_map<Node*, Node*> mp;
-        Node* curr=head;
-        while(curr){
-            mp[curr]=new Node(curr->val);
-            curr=curr->next;
+        Node* curr = head;
+        while (curr) {
+            mp[curr] = new Node(curr->val);
+            curr = curr->next;
         }
 
-        //establish connections in between
-        curr=head;
-        while(curr){
-            mp[curr]->next=mp[curr->next];
-            mp[curr]->random=mp[curr->random];
-            curr=curr->next;
+        // establish connections in between
+        curr = head;
+        while (curr) {
+            mp[curr]->next = mp[curr->next];
+            mp[curr]->random = mp[curr->random];
+            curr = curr->next;
         }
 
         return mp[head];
