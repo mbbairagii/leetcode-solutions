@@ -42,10 +42,13 @@ public:
         //- Time: O(n) average — two traversals, O(n + n).
         // -Auxiliary space : O(n) — hashmap stores n original - to -
         //     copy mappings.
-            
+
+        if(!head){
+            return nullptr;
+        }
         // make independent copies
-        unordered_map<Node*, Node*> mp;
-        Node* curr = head;
+        unordered_map<Node*, Node*> mp; //key:address of orig node, val: address of its correspodnig copied node. 
+        Node* curr = head;  //trvesal pointer
         while (curr) {
             mp[curr] = new Node(curr->val);
             curr = curr->next;
@@ -59,6 +62,6 @@ public:
             curr = curr->next;
         }
 
-        return mp[head];
+        return mp[head]; //Because mp[head] is the address of the first node of the newly created linked list.
     }
 };
