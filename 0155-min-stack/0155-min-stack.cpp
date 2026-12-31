@@ -1,7 +1,7 @@
 class MinStack {
 public:
-    stack<int> st;
-    stack<int> minSt;
+    stack<int> st; //stores actual elements
+    stack<int> minSt; //Stores the minimum element encountered so far at each level.
     MinStack() {
         
     }
@@ -12,7 +12,7 @@ public:
             minSt.push(value);
         }
         else{
-            minSt.push(min(value, minSt.top()));
+            minSt.push(min(value,minSt.top()));
         }
     }
     
